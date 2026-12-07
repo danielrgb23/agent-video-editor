@@ -22,8 +22,13 @@ o Helio é a forma de ele trabalhar para a ONCE.
        (`para_aprovar`), que manda para a conferência do Gui;
      - `ajuste` de peça que o Helio editou: aplica no projeto como um comentário de revisão, renderiza e entrega;
      - `conferir` (entrega do Gui): **não edita**; baixa a peça nova, lê o pedido e a revisão, transcreve, roda a
-       checagem técnica e a checagem do pedido, e responde `conferir_resultado` (ok ou refazer, com a lista do que
-       faltou, cada ponto com o tempo no vídeo).
+       checagem técnica e a checagem do pedido, e responde `conferir_resultado` (ok ou refazer) com o **retorno da
+       conferência**: um ponto por problema, cada um com o trecho literal do pedido, a situação, onde (tempo e palavra),
+       o que está errado, o que fazer, como, a prioridade e a prova (formato na spec 004 da ONCE). O que estava certo
+       também vai, para o Gui não mexer;
+     - item que **voltou da conferência do Gui**: o Helio lê os pontos do retorno, corrige no projeto como comentários
+       de revisão (um por ponto, no bloco do `onde`) e, ao entregar, responde cada ponto (`corrigido` ou
+       `não corrigido` + porquê).
    - **Fora da rodada**: edição pedida no chat para cliente da ONCE também chama `comecar` e `registrar_projeto`, como o
      Gui já faz.
 3. **Checagem técnica reaproveitável** (`ferramentas/conferir.py <video> [--pedido arquivo]`): 9:16 e resolução,
@@ -38,6 +43,9 @@ o Helio é a forma de ele trabalhar para a ONCE.
       "trabalhando" no Escritório durante a edição.
 - [ ] Um item `conferir` de teste com um defeito plantado (legenda trocada no 0:05) volta `refazer` citando o 0:05; o
       mesmo vídeo sem defeito volta `ok`.
+- [ ] O retorno de um `refazer` tem, em cada ponto, o trecho do pedido, o tempo, o que está errado e o que fazer; gosto
+      pessoal só aparece como `melhoria`.
+- [ ] Um item que voltou com 2 pontos vira 2 comentários de revisão no bloco certo, e a entrega responde os 2.
 - [ ] Ao conferir, o Helio não grava nada na pasta do Gui nem troca mídia no Pode Postar (só lê).
 - [ ] `conferir.py` roda sozinho, sem a ONCE, num vídeo qualquer.
 - [ ] Sem o conector, o editor funciona como hoje.

@@ -19,8 +19,14 @@
 2. a **transcrição** da peça nova (`transcricao.py`, já existe) e a folha de quadros (`folha.py`, já existe);
 3. o **relatório técnico** do `conferir.py`.
 
-Cada ponto do pedido vira "feito / não feito / não dá para saber", com o tempo. Veredito `refazer` só com ponto "não
-feito" ou defeito técnico; "não dá para saber" vai como nota no `ok`.
+Cada ponto do pedido vira "feito / não feito / feito errado / não dá para saber", com o tempo. Veredito `refazer` só
+com ponto que bloqueia (pedido não feito ou feito errado, ou defeito técnico); "não dá para saber" e gosto vão como
+`melhoria`. O `conferir.py` gera o esqueleto do retorno (os pontos técnicos já preenchidos, com tempo e prova; um ponto
+por trecho do pedido, para o Helio completar), e a skill diz como escrever cada campo, com exemplos bons e ruins
+("a legenda está ruim" × "a legenda corta 'tratamento' no 0:22: quebrar a linha antes da palavra").
+
+O caminho de volta usa o que o editor já tem: cada ponto do retorno que o Helio recebe vira um comentário de revisão
+(`revisao.py`) no bloco do `onde`, e o fluxo `11-revisao` aplica e responde como faz com os comentários do criador.
 
 ## Reuso
 
