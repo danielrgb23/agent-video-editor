@@ -86,14 +86,14 @@ o Helio é a forma de ele trabalhar para a ONCE.
 3. **Quem pede:** somente quem manda o vídeo.
 4. **Quem confere o Helio:** o Gui e quem mandou o vídeo. Pode usar vídeo de outros criadores nos inserts (spec 001).
 
-5. **Quando confere o Gui:** assim que o Gui avisa, na mesma hora. Ajuste pequeno também passa.
-6. **Biblioteca por Mac** (de acordo, 07/12/2026): cada Mac tem a sua `biblioteca/`, com **uma categoria por cliente** na
+5. **De onde vêm os vídeos:** do Drive. A peça do Pode Postar aponta para eles; o Helio pede à ONCE um link de
+   download de cada um (`baixar_video`) e baixa direto do Google para o Mac.
+6. **Quando confere o Gui:** assim que o Gui avisa, na mesma hora. Ajuste pequeno também passa.
+7. **Biblioteca por Mac** (de acordo, 07/12/2026): cada Mac tem a sua `biblioteca/`, com **uma categoria por cliente** na
    Calibragem (os exemplos, a heurística e os aprendizados dela), e a biblioteca da ONCE é a mesma em todos os Macs por um
    **repositório privado só da biblioteca** (no lugar de "copiar a pasta por cima").
 
 ## Perguntas em aberto
 
-1. **Link de download das mídias do Pode Postar:** o `ver_conteudo` devolve as mídias; falta confirmar se cada uma vem
-   com um link que o Mac baixa direto (ou se passa pelo Drive). Confirmado no T1.
-2. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
+1. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
    Postar à parte. O Helio usa o mesmo (a confirmar no T1).

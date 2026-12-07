@@ -6,7 +6,7 @@
 |---|---|
 | `.claude/skills/helio/SKILL.md` | a identidade (Helio, editor da ONCE), a sessão sob demanda (conferências e ajustes de quem está usando primeiro, depois o vídeo mandado), criar/ajuste/conferir, o que nunca fazer (editar peça do Gui, pegar pedido de outra pessoa, publicar sem a Content) |
 | `ferramentas/preparar.py` | aceita vários vídeos: normaliza cada um, junta os de fala num bruto, transcreve por vídeo e junta com IDs contínuos, grava `origens` no `edicao.json` |
-| `ferramentas/once.py` (também) | `baixar <conteudo_id>`: lê a peça (`ler_peca`), baixa as mídias para `projetos/<slug>/midia/` e grava `once.json` com a ideia e a lista de vídeos |
+| `ferramentas/once.py` (também) | `baixar <conteudo_id>`: recebe a lista do `ler_peca` e, para cada vídeo, o link do `baixar_video` (o Helio chama as ferramentas e passa o JSON); baixa direto do Drive com retomada (`Range`) e confere o tamanho, para `projetos/<slug>/midia/`; grava `once.json` com a ideia e a lista de vídeos. O token não vai para disco nem para log |
 | `.claude/skills/editor/edicao.md`, `etapas/01-preparar.md`, `etapas/02-cortes.md` | `origens` no contrato; várias tomadas nos cortes |
 | `ferramentas/conferir.py` | checagem técnica + checagem do pedido, relatório `.md` com tempos |
 | `ferramentas/once.py` | o que liga projeto e peça localmente: `projetos/<slug>/once.json` (item, cliente, conteudo_id, link) |
