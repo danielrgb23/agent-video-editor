@@ -17,7 +17,9 @@ o Helio é a forma de ele trabalhar para a ONCE.
    chave fora do git (`.mcp.json` ignorado, `.mcp.json.example` no git).
 2. **Skill `helio`** (`.claude/skills/helio/SKILL.md`), com duas rotinas:
    - **Sob demanda, sem agendamento.** O Helio roda no **Mac de quem estiver usando o projeto**, quando essa pessoa manda
-     um vídeo. **Só quem manda o vídeo pede edição ao Helio.** Ao abrir, ele primeiro faz as conferências que esperam por
+     um vídeo, **ou quando o Gui avisa** que entregou um ajuste: a sessão do Gui abre o Helio nesta pasta
+     (`claude -p "Helio: confira o item <id> da ONCE"`), o Helio confere só aquele item e fecha. Todo ajuste do Gui,
+     inclusive o pequeno, passa por ele. **Só quem manda o vídeo pede edição ao Helio.** Ao abrir, ele primeiro faz as conferências que esperam por
      ele (as entregas do Gui) e os ajustes que voltaram para essa pessoa; depois, o que foi pedido. Para cada item:
      - `criar` (edição nova, o vídeo que a pessoa acabou de mandar): `comecar` (cria o item com `quem_pediu`) → bruto
        (arquivo ou link do Drive) → fluxo do `editor` até a v1 → autorrevisão → render
@@ -54,6 +56,8 @@ o Helio é a forma de ele trabalhar para a ONCE.
 - [ ] Sem o conector, o editor funciona como hoje.
 - [ ] Aberto em dois Macs por pessoas diferentes, cada sessão aparece no Escritório com o nome de quem está usando.
 - [ ] Nenhuma edição começa sem alguém ter mandado o vídeo (sem agendamento, sem pegar `criar` de outra pessoa).
+- [ ] Aberto pelo aviso do Gui, o Helio confere só o item avisado, devolve o retorno e fecha, sem tocar no resto da fila.
+- [ ] Dois Macs com a biblioteca sincronizada têm as mesmas categorias de cliente e os mesmos aprendizados.
 
 ## Fora de escopo
 
@@ -68,10 +72,12 @@ o Helio é a forma de ele trabalhar para a ONCE.
 3. **Quem pede:** somente quem manda o vídeo.
 4. **Quem confere o Helio:** o Gui e quem mandou o vídeo. Pode usar vídeo de outros criadores nos inserts (spec 001).
 
+5. **Quando confere o Gui:** assim que o Gui avisa, na mesma hora. Ajuste pequeno também passa.
+6. **Biblioteca por Mac** (de acordo, 07/12/2026): cada Mac tem a sua `biblioteca/`, com **uma categoria por cliente** na
+   Calibragem (os exemplos, a heurística e os aprendizados dela), e a biblioteca da ONCE é a mesma em todos os Macs por um
+   **repositório privado só da biblioteca** (no lugar de "copiar a pasta por cima").
+
 ## Perguntas em aberto
 
-1. **Biblioteca por Mac.** Cada Mac tem a sua `biblioteca/` (exemplos, aprendizados, presets); a ONCE edita para várias
-   clientes. Proposta: uma categoria por cliente na Calibragem, e a biblioteca da ONCE sincronizada entre os Macs (hoje
-   é "copiar por cima"; um repositório privado só da biblioteca resolveria).
-2. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
+1. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
    Postar à parte. O Helio usa o mesmo (a confirmar no T1).

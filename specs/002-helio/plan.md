@@ -7,6 +7,7 @@
 | `.claude/skills/helio/SKILL.md` | a identidade (Helio, editor da ONCE), a sessão sob demanda (conferências e ajustes de quem está usando primeiro, depois o vídeo mandado), criar/ajuste/conferir, o que nunca fazer (editar peça do Gui, pegar pedido de outra pessoa, publicar sem a Content) |
 | `ferramentas/conferir.py` | checagem técnica + checagem do pedido, relatório `.md` com tempos |
 | `ferramentas/once.py` | o que liga projeto e peça localmente: `projetos/<slug>/once.json` (item, cliente, conteudo_id, link) |
+| `ferramentas/biblioteca.py` | `sincronizar` (pull/push do repositório privado da biblioteca, sem mídia pesada: banco e brutos ficam por Mac) e `cliente <nome>` (cria a categoria da cliente) |
 | `.mcp.json.example` | o conector `once-helio` com `?chave=<HELIO_CHAVE>&quem=<usuario-da-once>`; `.mcp.json` no `.gitignore` (um por Mac) |
 | `ferramentas/servidor.py`, `app/app.js` | o selo ONCE no card do projeto (lê `once.json`) |
 | `AGENTS.md`, `README.md` | o Helio, o conector, a rodada |
@@ -42,6 +43,8 @@ T4 `criar` e `ajuste` → T5 selo no app.
 
 | Risco | Contenção |
 |---|---|
-| edição completa ocupa a sessão e a conferência do Gui espera | as conferências vêm antes da edição; prazo de 2 h na ONCE libera o que ninguém conferiu |
+| edição completa ocupa a sessão e a conferência do Gui espera | o aviso do Gui abre uma sessão própria do Helio (`claude -p`), separada da edição em curso |
+| o aviso abre o Helio e ele edita algo | a sessão do aviso só recebe `conferir_um` e a skill de conferir; sem `comecar`, sem `criar` |
+| bibliotecas dos Macs divergem | repositório privado da biblioteca: `git pull` ao abrir o Helio, `git push` ao concluir um vídeo (aprendizados novos) |
 | biblioteca de um criador aplicada a outra cliente | categoria por cliente (pergunta 1 da spec) |
 | conferência julgando gosto, não pedido | a skill limita o veredito a pedido + técnico; gosto vai como nota |
