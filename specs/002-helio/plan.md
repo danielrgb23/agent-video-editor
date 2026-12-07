@@ -4,10 +4,10 @@
 
 | Mexe | O quê |
 |---|---|
-| `.claude/skills/helio/SKILL.md` | a identidade (Helio, editor da ONCE), a rodada, criar/ajuste/conferir, o que nunca fazer (editar peça do Gui, publicar sem a Content) |
+| `.claude/skills/helio/SKILL.md` | a identidade (Helio, editor da ONCE), a sessão sob demanda (conferências e ajustes de quem está usando primeiro, depois o vídeo mandado), criar/ajuste/conferir, o que nunca fazer (editar peça do Gui, pegar pedido de outra pessoa, publicar sem a Content) |
 | `ferramentas/conferir.py` | checagem técnica + checagem do pedido, relatório `.md` com tempos |
 | `ferramentas/once.py` | o que liga projeto e peça localmente: `projetos/<slug>/once.json` (item, cliente, conteudo_id, link) |
-| `.mcp.json.example` | o conector `once-helio` com `?chave=<HELIO_CHAVE>`; `.mcp.json` no `.gitignore` |
+| `.mcp.json.example` | o conector `once-helio` com `?chave=<HELIO_CHAVE>&quem=<usuario-da-once>`; `.mcp.json` no `.gitignore` (um por Mac) |
 | `ferramentas/servidor.py`, `app/app.js` | o selo ONCE no card do projeto (lê `once.json`) |
 | `AGENTS.md`, `README.md` | o Helio, o conector, a rodada |
 
@@ -36,12 +36,12 @@ editor; ele é uma porta de entrada. Aprendizados do criador valem para ele tamb
 ## Ordem
 
 T1 descobrir o caminho do Pode Postar → T2 `conferir.py` (útil já, sem ONCE) → T3 skill `helio` com `conferir` →
-T4 `criar` e `ajuste` → T5 selo no app → T6 rodada agendada.
+T4 `criar` e `ajuste` → T5 selo no app.
 
 ## Riscos
 
 | Risco | Contenção |
 |---|---|
-| edição completa demora mais que a rodada | `comecar` cedo; a rodada pega um `criar` por vez e todas as conferências antes |
+| edição completa ocupa a sessão e a conferência do Gui espera | as conferências vêm antes da edição; prazo de 2 h na ONCE libera o que ninguém conferiu |
 | biblioteca de um criador aplicada a outra cliente | categoria por cliente (pergunta 1 da spec) |
 | conferência julgando gosto, não pedido | a skill limita o veredito a pedido + técnico; gosto vai como nota |

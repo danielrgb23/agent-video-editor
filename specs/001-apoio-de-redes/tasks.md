@@ -1,6 +1,7 @@
 # 001 · Tarefas
 
-- [ ] **T0 · Respostas das perguntas em aberto** (regras de uso, cookies).
+- [x] **T0 · Regras de uso** — pode usar vídeo de outros criadores (Daniel, 07/12/2026). Falta: cookies do Instagram
+  (proposta: `--cookies chrome`).
 - [ ] **T1 · `apoio.py info` e `baixar`** (yt-dlp + gallery-dl). *Prova:* os 6 links do critério de aceite, com a
   duração e a resolução conferidas pelo `inspecionar` do `base.py`.
 - [ ] **T2 · `apoio.py quadros`** (`--em`, `--a-cada`, `--cenas`). *Prova:* vídeo de 30 s → 3 a 15 quadros, lidos e
@@ -8,5 +9,6 @@
 - [ ] **T3 · Banco com os campos novos** + `buscar` por autor e plataforma. *Prova:* `banco.py buscar tiktok` acha.
 - [ ] **T4 · App: "＋ Da rede" e o selo** (`POST /api/banco/rede`). *Prova:* print da página Banco com um item de cada
   plataforma.
-- [ ] **T5 · Skill** — `04-inserts.md` e `04-brief-inserts.md` com `apoio.py` e "links do criador"; `AGENTS.md`.
+- [ ] **T5 · Skill** — `04-inserts.md` e `04-brief-inserts.md` com `apoio.py`, "links do criador" e a regra nova de
+  outros criadores; `AGENTS.md`.
   *Prova:* um vídeo de teste com um link do criador no briefing usa o trecho certo no insert.

@@ -1,6 +1,7 @@
 # 002 · Tarefas
 
-- [ ] **T0 · Respostas das perguntas em aberto** (Mac e biblioteca, Pode Postar, agendamento).
+- [x] **T0 · Decisões** — Mac de quem usa, sob demanda, só quem manda o vídeo pede, Gui + quem mandou conferem.
+  Faltam: biblioteca por Mac, caminho do Pode Postar.
 - [ ] **T1 · Caminho do Pode Postar** — descobrir como o Gui troca a mídia e documentar no `SKILL.md` do Helio.
 - [ ] **T2 · `ferramentas/conferir.py`** — *Prova:* vídeo com tela preta plantada no 0:03 e áudio estourado no 0:10 →
   os dois no relatório, com o tempo.
@@ -10,4 +11,5 @@
   registrado; um `ajuste` dele volta para ele;
   um item devolvido pela conferência vira comentários de revisão e a entrega responde cada ponto.
 - [ ] **T5 · Selo ONCE no app** (`once.json`). *Prova:* print.
-- [ ] **T6 · Rodada agendada** — *Prova:* duas rodadas seguidas sem ninguém no chat, com o resumo no Escritório.
+- [ ] **T6 · Dois Macs** — *Prova:* duas pessoas, cada uma no seu Mac, mandam um vídeo; cada item fica com o seu
+  `quem_pediu`, o Escritório mostra os dois nomes e os ajustes voltam para a pessoa certa.

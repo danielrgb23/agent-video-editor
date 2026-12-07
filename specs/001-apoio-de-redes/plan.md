@@ -19,7 +19,7 @@
 | `ferramentas/banco.py` | aceita e guarda os campos novos; `buscar` acha por autor e plataforma |
 | `ferramentas/servidor.py` | `POST /api/banco/rede` (link, trecho, só quadros) → roda o `apoio.py` em segundo plano e devolve os ids |
 | `app/biblioteca.js`, `app/app.css` | "＋ Da rede" na página Banco; selo "de terceiro"; o link da fonte no card |
-| `.claude/skills/editor/etapas/04-inserts.md`, `04-brief-inserts.md` | a fonte "links do criador" e o `apoio.py` |
+| `.claude/skills/editor/etapas/04-inserts.md`, `04-brief-inserts.md` | a fonte "links do criador", o `apoio.py`, e a regra nova: tira "nunca vídeo de outro criador" e põe a ordem de preferência |
 | `AGENTS.md` | `apoio.py` e `specs/` no mapa |
 
 ## Riscos
@@ -28,5 +28,4 @@
 |---|---|
 | TikTok e Instagram mudam e o yt-dlp quebra | versão fixa atualizada a cada mês; a mensagem de erro diz "atualize o yt-dlp" quando o extrator falha |
 | conta do Instagram bloqueada por baixar muito | só com `--cookies`, um link por vez, sem paralelismo nos subagentes para o Instagram |
-| direito de uso | as regras da spec, a fonte e o autor guardados, o selo "de terceiro" |
-| subagente baixa vídeo de outro criador na busca | a regra no brief continua; `apoio.py baixar` sem `--do-criador` em perfil que não é oficial só avisa (não bloqueia, para não travar o link do criador) |
+| direito de uso (vídeo de outro criador agora é permitido) | a fonte e o autor guardados em todo item e o selo "de terceiro" no app, para o criador decidir antes de publicar |

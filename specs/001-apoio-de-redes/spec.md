@@ -33,15 +33,16 @@ uv run ferramentas/apoio.py quadros <url|id-do-banco> --em 0:12,0:35 | --a-cada 
 - **Na skill**: `04-inserts.md` e `04-brief-inserts.md` passam a usar `apoio.py` no lugar da linha do `yt-dlp`, e ganham
   a fonte "links do criador" (o que ele mandou no briefing ou no chat) logo depois dos materiais dele.
 
-## Regras de uso (decisão do criador, a confirmar)
+## Regras de uso (decidido por Daniel, 07/12/2026)
 
-Hoje a skill diz: *"Nunca rosto ou vídeo de outro criador."* O TikTok e o Instagram são, quase sempre, vídeo de outro
-criador. Proposta:
+Hoje a skill diz: *"Nunca rosto ou vídeo de outro criador."* **Isso muda: pode usar vídeo de outros criadores.**
 
-1. **Link mandado pelo criador**: pode, sempre. Ele decidiu usar e responde por isso.
-2. **Busca automática dos subagentes**: continua só em **fonte oficial** (o perfil do próprio produto ou empresa no
-   YouTube, TikTok ou Instagram). Rosto ou vídeo de outro criador de conteúdo continua proibido.
-3. Todo item guarda a fonte e o autor, e o app mostra o selo "de terceiro" nos que não são do criador nem oficiais.
+1. **Link mandado pelo criador**: pode, sempre.
+2. **Busca dos subagentes**: pode usar vídeo e imagem de outros criadores também, quando servem ao insert. A preferência
+   continua: material do criador → banco → fonte oficial do produto → outros criadores.
+3. Todo item guarda a fonte e o autor, e o app mostra o selo "de terceiro" nos que não são do criador nem oficiais,
+   para o criador saber o que é de quem antes de publicar.
+4. Continua valendo: nunca imagem gerada por IA (o criador não pediu) e nunca mockup.
 
 ## Critérios de aceite
 
@@ -63,6 +64,5 @@ criador. Proposta:
 
 ## Perguntas em aberto
 
-1. As **regras de uso** acima estão certas? Em especial: link do criador pode mesmo ser vídeo de outro criador?
-2. Cookies do Instagram: do Chrome do criador (`--cookies chrome`) serve, ou prefere um arquivo de cookies de uma conta
+1. Cookies do Instagram: do Chrome do criador (`--cookies chrome`) serve, ou prefere um arquivo de cookies de uma conta
    separada, para não arriscar a conta principal?

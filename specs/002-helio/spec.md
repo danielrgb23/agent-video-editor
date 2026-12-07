@@ -16,17 +16,20 @@ o Helio é a forma de ele trabalhar para a ONCE.
 1. **Conector "once-helio"** (MCP da ONCE, `api/helio.js`, ONCE spec 004) ligado no Claude Code desta pasta, com a
    chave fora do git (`.mcp.json` ignorado, `.mcp.json.example` no git).
 2. **Skill `helio`** (`.claude/skills/helio/SKILL.md`), com duas rotinas:
-   - **Rodada** (agendada, ex.: 10h e 18h; e quando pedirem "roda o Helio"): lê a `fila`; para cada item:
-     - `criar` (edição nova): `comecar` → baixa o bruto do link → fluxo do `editor` até a v1 → autorrevisão → render
+   - **Sob demanda, sem agendamento.** O Helio roda no **Mac de quem estiver usando o projeto**, quando essa pessoa manda
+     um vídeo. **Só quem manda o vídeo pede edição ao Helio.** Ao abrir, ele primeiro faz as conferências que esperam por
+     ele (as entregas do Gui) e os ajustes que voltaram para essa pessoa; depois, o que foi pedido. Para cada item:
+     - `criar` (edição nova, o vídeo que a pessoa acabou de mandar): `comecar` (cria o item com `quem_pediu`) → bruto
+       (arquivo ou link do Drive) → fluxo do `editor` até a v1 → autorrevisão → render
        final → sobe no Pode Postar como rascunho → `registrar_projeto` (`projetos/<slug>`) → `terminar`
-       (`para_aprovar`), que manda para a conferência do Gui;
+       (`para_aprovar`), que manda para a conferência do **Gui** e depois para **quem mandou o vídeo** aprovar;
      - `ajuste` de peça que o Helio editou: aplica no projeto como um comentário de revisão, renderiza e entrega;
      - `conferir` (entrega do Gui): **não edita**; baixa a peça nova, lê o pedido e a revisão, transcreve, roda a
        checagem técnica e a checagem do pedido, e responde `conferir_resultado` (ok ou refazer) com o **retorno da
        conferência**: um ponto por problema, cada um com o trecho literal do pedido, a situação, onde (tempo e palavra),
        o que está errado, o que fazer, como, a prioridade e a prova (formato na spec 004 da ONCE). O que estava certo
        também vai, para o Gui não mexer;
-     - item que **voltou da conferência do Gui**: o Helio lê os pontos do retorno, corrige no projeto como comentários
+     - item que **voltou da conferência do Gui ou de quem mandou o vídeo**: o Helio lê os pontos do retorno, corrige no projeto como comentários
        de revisão (um por ponto, no bloco do `onde`) e, ao entregar, responde cada ponto (`corrigido` ou
        `não corrigido` + porquê).
    - **Fora da rodada**: edição pedida no chat para cliente da ONCE também chama `comecar` e `registrar_projeto`, como o
@@ -49,17 +52,26 @@ o Helio é a forma de ele trabalhar para a ONCE.
 - [ ] Ao conferir, o Helio não grava nada na pasta do Gui nem troca mídia no Pode Postar (só lê).
 - [ ] `conferir.py` roda sozinho, sem a ONCE, num vídeo qualquer.
 - [ ] Sem o conector, o editor funciona como hoje.
+- [ ] Aberto em dois Macs por pessoas diferentes, cada sessão aparece no Escritório com o nome de quem está usando.
+- [ ] Nenhuma edição começa sem alguém ter mandado o vídeo (sem agendamento, sem pegar `criar` de outra pessoa).
 
 ## Fora de escopo
 
 - O lado da ONCE (fila, conferência, Escritório): é a spec 004 da once-estrategia.
 - Publicar nas redes da cliente (a Content e o Pode Postar cuidam).
 
+## Decisões (Daniel, 07/12/2026)
+
+1. **Onde roda:** no Mac de quem estiver usando o projeto. Cada Mac tem o seu `.mcp.json` com a chave e o `quem` (o
+   usuário da ONCE daquela pessoa).
+2. **Quando roda:** sob demanda, quando alguém manda um vídeo. Sem agendamento.
+3. **Quem pede:** somente quem manda o vídeo.
+4. **Quem confere o Helio:** o Gui e quem mandou o vídeo. Pode usar vídeo de outros criadores nos inserts (spec 001).
+
 ## Perguntas em aberto
 
-1. **Em qual Mac o Helio roda** (com a `biblioteca/` de quem)? A biblioteca hoje é a de um criador (exemplos,
-   aprendizados, presets); a ONCE edita para várias clientes. Proposta: uma categoria por cliente na Calibragem, com os
-   exemplos dela.
+1. **Biblioteca por Mac.** Cada Mac tem a sua `biblioteca/` (exemplos, aprendizados, presets); a ONCE edita para várias
+   clientes. Proposta: uma categoria por cliente na Calibragem, e a biblioteca da ONCE sincronizada entre os Macs (hoje
+   é "copiar por cima"; um repositório privado só da biblioteca resolveria).
 2. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
    Postar à parte. O Helio usa o mesmo (a confirmar no T1).
-3. **Rodada agendada**: tarefa agendada do Claude Code (`/schedule`) ou `launchd` no Mac chamando `claude -p`?
