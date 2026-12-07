@@ -3,7 +3,10 @@
 - [x] **T0 · Decisões** — Mac de quem usa, sob demanda, só quem manda o vídeo pede, Gui + quem mandou conferem, confere o
   Gui assim que ele avisa (ajuste pequeno também), biblioteca por Mac com categoria por cliente e repositório privado.
   Falta: caminho do Pode Postar.
-- [ ] **T1 · Caminho do Pode Postar** — descobrir como o Gui troca a mídia e documentar no `SKILL.md` do Helio.
+- [ ] **T1 · Caminho do Pode Postar** — ler a peça e baixar as mídias (`ler_peca` + `once.py baixar`) e descobrir como o
+  Gui troca a mídia; documentar no `SKILL.md` do Helio.
+- [ ] **T1b · Vários vídeos numa edição** — `preparar.py` com N vídeos, `origens`, tomadas nos cortes, apoio em `apoio/`.
+  *Prova:* 2 falas + 1 apoio → um bruto com IDs contínuos e o apoio na pasta; 1 vídeo → saída idêntica à de hoje.
 - [ ] **T2 · `ferramentas/conferir.py`** — *Prova:* vídeo com tela preta plantada no 0:03 e áudio estourado no 0:10 →
   os dois no relatório, com o tempo.
 - [ ] **T3 · Skill `helio`: conferir** — *Prova:* item `conferir` de teste (com e sem defeito plantado) → `refazer` com o

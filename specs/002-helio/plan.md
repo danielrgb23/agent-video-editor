@@ -5,6 +5,9 @@
 | Mexe | O quê |
 |---|---|
 | `.claude/skills/helio/SKILL.md` | a identidade (Helio, editor da ONCE), a sessão sob demanda (conferências e ajustes de quem está usando primeiro, depois o vídeo mandado), criar/ajuste/conferir, o que nunca fazer (editar peça do Gui, pegar pedido de outra pessoa, publicar sem a Content) |
+| `ferramentas/preparar.py` | aceita vários vídeos: normaliza cada um, junta os de fala num bruto, transcreve por vídeo e junta com IDs contínuos, grava `origens` no `edicao.json` |
+| `ferramentas/once.py` (também) | `baixar <conteudo_id>`: lê a peça (`ler_peca`), baixa as mídias para `projetos/<slug>/midia/` e grava `once.json` com a ideia e a lista de vídeos |
+| `.claude/skills/editor/edicao.md`, `etapas/01-preparar.md`, `etapas/02-cortes.md` | `origens` no contrato; várias tomadas nos cortes |
 | `ferramentas/conferir.py` | checagem técnica + checagem do pedido, relatório `.md` com tempos |
 | `ferramentas/once.py` | o que liga projeto e peça localmente: `projetos/<slug>/once.json` (item, cliente, conteudo_id, link) |
 | `ferramentas/biblioteca.py` | `sincronizar` (pull/push do repositório privado da biblioteca, sem mídia pesada: banco e brutos ficam por Mac) e `cliente <nome>` (cria a categoria da cliente) |
@@ -36,7 +39,8 @@ editor; ele é uma porta de entrada. Aprendizados do criador valem para ele tamb
 
 ## Ordem
 
-T1 descobrir o caminho do Pode Postar → T2 `conferir.py` (útil já, sem ONCE) → T3 skill `helio` com `conferir` →
+T1 descobrir o caminho do Pode Postar (ler e baixar as mídias, subir a edição) → T1b `preparar.py` com vários vídeos →
+T2 `conferir.py` (útil já, sem ONCE) → T3 skill `helio` com `conferir` →
 T4 `criar` e `ajuste` → T5 selo no app.
 
 ## Riscos

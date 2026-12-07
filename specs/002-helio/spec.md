@@ -21,8 +21,9 @@ o Helio é a forma de ele trabalhar para a ONCE.
      (`claude -p "Helio: confira o item <id> da ONCE"`), o Helio confere só aquele item e fecha. Todo ajuste do Gui,
      inclusive o pequeno, passa por ele. **Só quem manda o vídeo pede edição ao Helio.** Ao abrir, ele primeiro faz as conferências que esperam por
      ele (as entregas do Gui) e os ajustes que voltaram para essa pessoa; depois, o que foi pedido. Para cada item:
-     - `criar` (edição nova, o vídeo que a pessoa acabou de mandar): `comecar` (cria o item com `quem_pediu`) → bruto
-       (arquivo ou link do Drive) → fluxo do `editor` até a v1 → autorrevisão → render
+     - `criar` (edição nova): a pessoa diz qual é a **peça do Pode Postar**; o Helio lê a peça (`ler_peca`: **a ideia do
+       que será feito** e **os vídeos**, um ou vários) → `comecar` (com `conteudo_id` e `quem_pediu`) → baixa todos os
+       vídeos → decide o papel de cada um (fala, tomada alternativa, apoio) → fluxo do `editor` até a v1 → autorrevisão → render
        final → sobe no Pode Postar como rascunho → `registrar_projeto` (`projetos/<slug>`) → `terminar`
        (`para_aprovar`), que manda para a conferência do **Gui** e depois para **quem mandou o vídeo** aprovar;
      - `ajuste` de peça que o Helio editou: aplica no projeto como um comentário de revisão, renderiza e entrega;
@@ -36,14 +37,27 @@ o Helio é a forma de ele trabalhar para a ONCE.
        `não corrigido` + porquê).
    - **Fora da rodada**: edição pedida no chat para cliente da ONCE também chama `comecar` e `registrar_projeto`, como o
      Gui já faz.
-3. **Checagem técnica reaproveitável** (`ferramentas/conferir.py <video> [--pedido arquivo]`): 9:16 e resolução,
+3. **Vários vídeos numa edição** (hoje o `preparar.py` aceita um bruto só):
+   - `preparar.py <vídeo> [<vídeo> …]`: os vídeos de **fala** viram um bruto só, na ordem dada (cada um normalizado:
+     HDR→SDR, fps, resolução, 9:16), e o `edicao.json` guarda de qual arquivo e de que tempo vem cada palavra
+     (`origens`). A transcrição é por vídeo e juntada com IDs contínuos: o contrato "tudo preso às palavras" não muda.
+   - **Tomadas repetidas** da mesma fala ficam todas no bruto; a etapa de cortes já escolhe a melhor (a regra ganha a
+     frase "com várias tomadas, fique com a mais limpa e com mais energia; diga qual descartou").
+   - Vídeos de **apoio** vão para `projetos/<slug>/apoio/` (a fonte nº 1 dos inserts, que já existe).
+   - O papel de cada vídeo é decisão do Helio, guiada pela ideia da peça; vai no resumo da entrega e no LEIAME do projeto.
+   - Também serve fora da ONCE: o criador pode mandar vários brutos no chat.
+4. **Checagem técnica reaproveitável** (`ferramentas/conferir.py <video> [--pedido arquivo]`): 9:16 e resolução,
    duração, tela preta e quadro congelado (ffmpeg `blackdetect`/`freezedetect`), áudio (pico e loudness), legenda contra
    a fala (transcrição × texto queimado, pelo Gemini nos quadros), e um relatório em `.md` com tempos. Usada pelo Helio
    ao conferir o Gui e na autorrevisão dele mesmo.
-4. **No app**: um selo "ONCE" nos projetos que vieram da fila, com a cliente e o link da peça no Pode Postar.
+5. **No app**: um selo "ONCE" nos projetos que vieram da fila, com a cliente e o link da peça no Pode Postar.
 
 ## Critérios de aceite
 
+- [ ] Uma peça de teste no Pode Postar com 3 vídeos (2 de fala, 1 de apoio) e a ideia escrita vira **uma** edição: as
+      duas falas na ordem, o apoio como insert, e o resumo diz o papel de cada vídeo.
+- [ ] Duas tomadas da mesma fala: fica uma, e o resumo diz qual saiu e por quê.
+- [ ] `preparar.py` com um vídeo só faz exatamente o que faz hoje.
 - [ ] Um item `criar` de teste na fila vira um vídeo no Pode Postar (rascunho), com o projeto registrado e o Helio
       "trabalhando" no Escritório durante a edição.
 - [ ] Um item `conferir` de teste com um defeito plantado (legenda trocada no 0:05) volta `refazer` citando o 0:05; o
@@ -79,5 +93,7 @@ o Helio é a forma de ele trabalhar para a ONCE.
 
 ## Perguntas em aberto
 
-1. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
+1. **Link de download das mídias do Pode Postar:** o `ver_conteudo` devolve as mídias; falta confirmar se cada uma vem
+   com um link que o Mac baixa direto (ou se passa pelo Drive). Confirmado no T1.
+2. **Como o Gui troca a mídia no Pode Postar?** O conector da ONCE não tem essa ferramenta; deve ser um conector do Pode
    Postar à parte. O Helio usa o mesmo (a confirmar no T1).
