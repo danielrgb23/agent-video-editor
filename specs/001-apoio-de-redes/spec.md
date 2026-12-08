@@ -62,7 +62,11 @@ Hoje a skill diz: *"Nunca rosto ou vídeo de outro criador."* **Isso muda: pode 
 - Achar sozinho o vídeo certo no TikTok ou Instagram por busca (as redes não têm busca aberta; fica para depois de ver o
   uso).
 
+## Decisões (Daniel, 08/12/2026)
+
+- **Cookies do Instagram: do Chrome de quem está usando** (`--cookies chrome`). Sem conta separada. O risco de bloqueio
+  da conta é contido no plano (só com `--cookies`, um link por vez, sem paralelismo para o Instagram).
+
 ## Perguntas em aberto
 
-1. Cookies do Instagram: do Chrome do criador (`--cookies chrome`) serve, ou prefere um arquivo de cookies de uma conta
-   separada, para não arriscar a conta principal?
+Nenhuma.
