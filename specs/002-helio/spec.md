@@ -1,6 +1,6 @@
 # 002 · O editor vira o Helio, agente da ONCE
 
-**Status:** rascunho · **Pedido por:** Daniel, 07/12/2026 · **Depende de:** 001; once-estrategia `specs/003` e `specs/004`
+**Status:** pausada (08/12/2026, foco nas outras specs) · **Pedido por:** Daniel, 07/12/2026 · **Depende de:** 001; once-estrategia `specs/003` e `specs/004`
 
 ## Problema
 

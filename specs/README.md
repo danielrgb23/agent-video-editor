@@ -7,6 +7,6 @@ o social selling) está em `once-estrategia/specs/README.md`.
 | # | Spec | Depende de | Estado |
 |---|------|-----------|--------|
 | 001 | [Imagens e trechos de apoio do YouTube, TikTok e Instagram](001-apoio-de-redes/spec.md) | — | rascunho |
-| 002 | [O editor vira o Helio, agente da ONCE](002-helio/spec.md) | 001; ONCE 003 e 004 | rascunho |
+| 002 | [O editor vira o Helio, agente da ONCE](002-helio/spec.md) | 001; ONCE 003 e 004 | **pausada** (08/12/2026) |
 
 Vale o `AGENTS.md`: enxuto, decisão editorial é do Claude, tudo preso às palavras, chaves só no `.env`.
